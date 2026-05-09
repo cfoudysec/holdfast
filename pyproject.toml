@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holdfast"
+version = "0.1.0"
+description = "Adversarial-robustness reference for LLM-augmented file analysis pipelines."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Charlotte Foudy", email = "charlotte@kryptokat.dev" },
+]
+keywords = [
+    "security", "ai-security", "prompt-injection", "owasp-llm",
+    "mitre-attack", "svg-phishing", "adversarial-robustness",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = [
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage  = "https://github.com/cfoudysec/holdfast"
+Issues    = "https://github.com/cfoudysec/holdfast/issues"
+
+[tool.setuptools.packages.find]
+include = ["holdfast*"]
+exclude = ["tests*", "scripts*", "examples*", "corpus*", "eval-output*"]
